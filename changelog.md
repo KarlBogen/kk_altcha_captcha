@@ -3,6 +3,7 @@ UNRELEASED
 
 
 
+- Release 3.7.0 "altcha-org/altcha"
 - Release 2.4.0 "altcha-org/altcha-lib-php"
 - Release 3.6.0 "altcha-org/altcha"
 - Release 3.5.0 "altcha-org/altcha" - Custom footer translations are not affected
