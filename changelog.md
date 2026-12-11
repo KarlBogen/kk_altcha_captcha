@@ -2,7 +2,7 @@ UNRELEASED
 
 
 
-
+1.0.7 [11.12.2026]
 - Release 3.9.0 "altcha-org/altcha"
 - Release 3.8.0 "altcha-org/altcha" - The checkbox keeps focus after a mouse click
 - Release 3.7.0 "altcha-org/altcha"
