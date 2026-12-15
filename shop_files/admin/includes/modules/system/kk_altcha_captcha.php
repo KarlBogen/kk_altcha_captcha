@@ -26,11 +26,11 @@ class kk_altcha_captcha
 
   public function __construct()
   {
-    $this->version = '1.0.7';
+    $this->version = '1.0.8';
     $this->code = 'kk_altcha_captcha';
     $this->title = MODULE_SYSTEM_KK_ALTCHA_TEXT_TITLE . ' © by <a href="https://github.com/KarlBogen" target="_blank" style="color: #e67e22; font-weight: bold;">Karl</a> - Version: ' . $this->version;
     $this->description = '';
-    $this->description .= '<a class="button btnbox but_red" style="text-align:center;" onclick="return confirmLink(\'' . MODULE_SYSTEM_KK_ALTCHA_DELETE_CONFIRM . '\', \'\' ,this);" href="' . xtc_href_link(FILENAME_MODULE_EXPORT, 'set=system&module=' . $this->code . '&action=custom') . '">' . MODULE_SYSTEM_KK_ALTCHA_DELETE_BUTTON . '</a><br />';
+    $this->description .= '<a class="button btnbox but_red" style="text-align:center;" onclick="return confirmPostLink(\'' . MODULE_SYSTEM_KK_ALTCHA_DELETE_CONFIRM . '\', \'\' ,this);" href="' . xtc_href_link(FILENAME_MODULE_EXPORT, 'set=system&module=' . $this->code . '&action=custom') . '">' . MODULE_SYSTEM_KK_ALTCHA_DELETE_BUTTON . '</a><br />';
     $this->description .= MODULE_SYSTEM_KK_ALTCHA_TEXT_DESCRIPTION;
     $this->sort_order = defined('MODULE_SYSTEM_KK_ALTCHA_SORT_ORDER') ? MODULE_SYSTEM_KK_ALTCHA_SORT_ORDER : 0;
     $this->enabled = ((defined('MODULE_SYSTEM_KK_ALTCHA_STATUS') && MODULE_SYSTEM_KK_ALTCHA_STATUS == 'true') ? true : false);

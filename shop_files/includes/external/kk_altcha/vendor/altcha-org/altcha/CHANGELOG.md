@@ -3,6 +3,22 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), except that breaking changes made to match `altcha-lib` (JS) ship in minor releases.
 
+## [2.5.0] - 2026-12-15
+
+### Security
+
+- `V1\Altcha::verifyServerSignature()` accepted a validly signed payload whose `verificationData` said `verified=false` once the client set the unsigned outer `"verified"` field to `true`, because any non-empty string counted as verified. The signed `verified` now has to be `true` or `1`. Reported by F1Security Team HLML (@HLMLSAMDO).
+- `ServerSignature::verifyServerSignature()` requires the signed `verified` to be exactly `true`. Other values (`1`, `no`, arrays) used to count as verified.
+- `V1\Altcha::verifyServerSignature()` and `V1\Altcha::verifySolution()` compare signatures in constant time (`hash_equals`).
+- `Sentinel::verify()` (built-in `StreamHttpClient`) no longer follows redirects. It used to resend the `Authorization` header to the redirect target and trust its response. A `3xx` now fails without retrying, with `reason` `HTTP_<status>`.
+- `verifySolution` fails with `invalidSolution` when the challenge's signed `algorithm` is not the one in `VerifySolutionOptions::$algorithm`. A challenge issued for a cheaper algorithm, verified with the same secret, used to pass.
+- `ServerSignature::verifyServerSignature()` counts verification data without a numeric `expire` as expired; it used to never expire.
+
+### Fixed
+
+- `createChallenge` keeps `keyPrefix: '0'`; it was replaced by a random prefix that could not be solved.
+- `V1\Altcha::verifyServerSignature()` parses comma-separated `fields` and `reasons` (`fields=email,name`); they were always empty.
+
 ## [2.4.0] - 2026-11-17
 
 ### Added
@@ -137,6 +153,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Earlier 0.1.x releases (from 2024-07-26): see the git history.
 
+[2.5.0]: https://github.com/altcha-org/altcha-lib-php/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/altcha-org/altcha-lib-php/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/altcha-org/altcha-lib-php/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/altcha-org/altcha-lib-php/compare/v2.1.0...v2.2.0

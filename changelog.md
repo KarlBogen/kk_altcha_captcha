@@ -1,6 +1,8 @@
 UNRELEASED
 
-
+1.0.8 [15.12.2026]
+- Release 2.5.0 "altcha-org/altcha-lib-php"
+- PostLink() - Sicherheitsabfrage bevor Moduldateien gelöscht werden
 
 1.0.7 [11.12.2026]
 - Release 3.9.0 "altcha-org/altcha"
