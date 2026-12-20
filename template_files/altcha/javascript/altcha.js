@@ -7269,7 +7269,7 @@ function Widget($$anchor, $$props) {
     }
   });
   onMount(() => {
-    log("mounted", "3.9.0");
+    log("mounted", "3.9.1");
     if (instance) {
       globalThis.$altcha.instances.add(instance);
     }
@@ -7772,7 +7772,7 @@ function Widget($$anchor, $$props) {
     } else if (get$1(config).verifyFunction) {
       result = await get$1(config).verifyFunction(get$1(payload), code);
     } else {
-      setError(new Error("Parameter verifyUrl is required for code challenge verification."));
+      setError(new Error("Parameter verifyUrl or verifyFunction is required for code challenge verification."));
       return;
     }
     if (result?.payload) {
@@ -7953,7 +7953,7 @@ function Widget($$anchor, $$props) {
         log("requesting code verification");
         setState(State.CODE);
         dispatch("codechallenge", { codeChallenge: get$1(codeChallenge) });
-      } else if (get$1(config).verifyUrl) {
+      } else if (get$1(config).verifyUrl || get$1(config).verifyFunction) {
         await verifyServer();
       } else {
         log("verified");
